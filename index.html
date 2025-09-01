@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Seal-ed Heart, Leona 💙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        
+        .ocean-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(180deg, rgba(33, 150, 243, 0.3) 0%, rgba(33, 150, 243, 0.6) 100%);
+            z-index: 1;
+        }
+        
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%232196F3' fill-opacity='0.4'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+            animation: wave 8s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+        }
+        
+        .wave:nth-child(2) {
+            bottom: 10px;
+            animation: wave 10s cubic-bezier(0.36, 0.45, 0.63, 0.53) -.125s infinite, swell 7s ease -1.25s infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes wave {
+            0% { margin-left: 0; }
+            100% { margin-left: -1600px; }
+        }
+        
+        @keyframes swell {
+            0%, 100% { transform: translate3d(0,-25px,0); }
+            50% { transform: translate3d(0,5px,0); }
+        }
+        
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            border: 3px solid rgba(33, 150, 243, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .seal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .seal-emoji {
+            font-size: 4rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            margin: 0 10px;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #1976d2;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .heart-seal {
+            color: #e91e63;
+            font-size: 1.2em;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .signature {
+            text-align: right;
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #1976d2;
+            margin-top: 30px;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.6);
+            font-size: 20px;
+            animation: floatUp 8s infinite linear;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .seal-animation {
+            position: absolute;
+            font-size: 2rem;
+            animation: swim 15s infinite linear;
+        }
+        
+        @keyframes swim {
+            0% {
+                transform: translateX(-100px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+        
+        .interactive-seal {
+            display: inline-block;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .interactive-seal:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+        
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ocean-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    
+    <div class="snow" id="snow"></div>
+    
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <div class="love-letter">
+        <div class="seal-header">
+            <div class="seal-emoji">🦭</div>
+            <div class="seal-emoji">💙</div>
+            <div class="seal-emoji">🦭</div>
+            <h1 class="title">To My Beloved Wife Leona</h1>
+        </div>
+        
+        <div class="letter-content">
+            <p>Leona ku Tersayang,</p>
+            
+            <p>Kamu sedang menyukai anjing laut kan hayo mas bikin surat ini untuk membuatmu mengingat cinta kita seperti anjing laut. Kamu Bagaikan Surga Untuk mas kita terpisah untuk sementara karena kekacauan ini <span class="interactive-seal">🦭</span>.</p>
+
+            <p>Setiap hari ku hampa tanpa mu, apalagi kita sekarang terpisah 3 hari ini terasa hampa untuk mas. i hope all of this end quickly. Aku kangen kamu aku ingin bertemu denganmu bercerita keluh kesahku<span class="interactive-seal">🦭</span>.</p>
+            
+            <p>Mas jujur mas merasa kehilangan kamu, mas tak tahan menahan rindu ini untukmu, itu kenapa mas buat surat ini. mas suka masa-masa kita jalan <span class="heart-seal">💙</span>.</p>
+            
+            <p>I love all of your do to me, i love when you beside me. hiks mas cuma mau kamu dek, mas pengen banget cuma mas tau kalau mas keluar mas pasti akan meninggal, i hope this letter can make you feel happy, feel calm <span class="interactive-seal">🦭</span>.</p>
+            
+            <p>Most of all i always love you, i miss you💙</p>
+            
+            <p>With all my fishy kisses and warm snuggles. i always be with you baby🦭</p>
+        </div>
+        
+        <div class="signature">
+            From Husband Aaron <span class="heart-seal">💙🦭💙</span>
+        </div>
+    </div>
+    
+    <div class="seal-animation" style="bottom: 160px;">🦭</div>
+    
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💙';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Create snowflakes (representing ice crystals)
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄️';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            snowflake.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('snow').appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 7000);
+        }
+        
+        // Generate hearts and snowflakes
+        setInterval(createHeart, 2000);
+        setInterval(createSnowflake, 3000);
+        
+        // Add click sound effect to interactive seals
+        document.querySelectorAll('.interactive-seal').forEach(seal => {
+            seal.addEventListener('click', function() {
+                this.style.transform = 'scale(1.5) rotate(360deg)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 500);
+            });
+        });
+        
+        // Add some swimming seals occasionally
+        function addSwimmingSeal() {
+            const seal = document.createElement('div');
+            seal.className = 'seal-animation';
+            seal.innerHTML = '🦭';
+            seal.style.bottom = Math.random() * 200 + 100 + 'px';
+            seal.style.fontSize = (Math.random() * 1 + 1.5) + 'rem';
+            document.body.appendChild(seal);
+            
+            setTimeout(() => {
+                seal.remove();
+            }, 15000);
+        }
+        
+        setInterval(addSwimmingSeal, 8000);
+        
+        // Initial creation
+        createHeart();
+        createSnowflake();
+    </script>
+</body>
+</html>
